@@ -1,0 +1,2335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Veloura Luxury Salon</title>
+
+<meta name="description"
+content="Luxury salon, bridal beauty, spa and premium wellness experience.">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+rel="stylesheet">
+
+<style>
+
+:root{
+
+--rose:#dca7b7;
+--rose-light:#f7dce4;
+
+--gold:#d4b06a;
+
+--cream:#fff9f7;
+
+--dark:#2a2326;
+
+}
+
+*{
+
+margin:0;
+
+padding:0;
+
+box-sizing:border-box;
+
+}
+
+html{
+
+scroll-behavior:smooth;
+
+}
+
+body{
+
+font-family:Inter,sans-serif;
+
+background:var(--cream);
+
+color:var(--dark);
+
+overflow-x:hidden;
+
+}
+
+h1,h2,h3,h4{
+
+font-family:'Cormorant Garamond',serif;
+
+}
+
+.progress{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:0;
+
+height:4px;
+
+background:linear-gradient(
+90deg,
+#dca7b7,
+#d4b06a
+);
+
+z-index:9999;
+
+}
+
+.loading-screen{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+background:#fff9f7;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+z-index:99999;
+
+transition:1s;
+
+}
+
+.loader-logo{
+
+font-size:4rem;
+
+font-weight:bold;
+
+letter-spacing:8px;
+
+}
+
+.navbar{
+
+position:fixed;
+
+top:0;
+
+width:100%;
+
+z-index:1000;
+
+backdrop-filter:blur(18px);
+
+background:rgba(255,255,255,.75);
+
+border-bottom:1px solid rgba(0,0,0,.05);
+
+}
+
+.hero{
+
+min-height:100vh;
+
+background:
+linear-gradient(
+rgba(0,0,0,.25),
+rgba(0,0,0,.25)
+),
+
+url("https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=2000&q=80");
+
+background-size:cover;
+
+background-position:center;
+
+display:flex;
+
+align-items:center;
+
+}
+
+.gold-btn{
+
+background:linear-gradient(
+135deg,
+#d4b06a,
+#f2d08b
+);
+
+color:black;
+
+transition:.4s;
+
+}
+
+.gold-btn:hover{
+
+transform:translateY(-4px);
+
+box-shadow:0 15px 35px rgba(0,0,0,.15);
+
+}
+
+.glass{
+
+background:rgba(255,255,255,.12);
+
+backdrop-filter:blur(16px);
+
+border:1px solid rgba(255,255,255,.18);
+
+}
+
+.fade{
+
+opacity:0;
+
+transform:translateY(40px);
+
+transition:1s;
+
+}
+
+.fade.show{
+
+opacity:1;
+
+transform:none;
+
+}
+
+.service-card{
+
+transition:.5s;
+
+overflow:hidden;
+
+}
+
+.service-card:hover{
+
+transform:translateY(-10px);
+
+box-shadow:0 25px 60px rgba(0,0,0,.15);
+
+}
+
+.gallery-img{
+
+transition:.6s;
+
+}
+
+.gallery-img:hover{
+
+transform:scale(1.06);
+
+}
+
+.counter{
+
+font-size:4rem;
+
+font-weight:bold;
+
+color:var(--gold);
+
+}
+
+.mobile-menu{
+
+display:none;
+
+}
+
+@media(max-width:768px){
+
+.desktop-menu{
+
+display:none;
+
+}
+
+.mobile-menu{
+
+display:block;
+
+}
+
+.hero h1{
+
+font-size:3.5rem!important;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="loading-screen" id="loadingScreen">
+
+<div class="loader-logo">
+
+VELOURA
+
+</div>
+
+</div>
+
+<div class="progress" id="progress"></div>
+
+<nav class="navbar">
+
+<div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+
+<h2 class="text-3xl font-bold">
+
+VELOURA
+
+</h2>
+
+<div class="desktop-menu flex gap-10">
+
+<a href="#">Home</a>
+
+<a href="#">About</a>
+
+<a href="#">Services</a>
+
+<a href="#">Gallery</a>
+
+<a href="#">Contact</a>
+
+</div>
+
+<button id="menuBtn"
+class="mobile-menu text-3xl">
+
+☰
+
+</button>
+
+<a href="#contact"
+
+class="gold-btn px-6 py-3 rounded-full font-semibold">
+
+Book Now
+
+</a>
+
+</div>
+
+</nav>
+
+<section class="hero">
+
+<div class="max-w-7xl mx-auto px-8 text-white">
+
+<div class="max-w-3xl">
+
+<p class="tracking-[8px] uppercase mb-5">
+
+Luxury Women's Salon
+
+</p>
+
+<h1 class="text-8xl font-bold leading-tight mb-8">
+
+Beauty Crafted
+For Modern Queens
+
+</h1>
+
+<p class="text-xl mb-10">
+
+Experience premium hair artistry,
+bridal makeup, skin rejuvenation,
+spa rituals and personalized luxury
+beauty treatments.
+
+</p>
+
+<div class="flex gap-5 flex-wrap">
+
+<a href="#contact"
+
+class="gold-btn px-8 py-4 rounded-full font-semibold">
+
+Book Appointment
+
+</a>
+
+<a href="#services"
+
+class="glass px-8 py-4 rounded-full">
+
+Explore Services
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+```html
+
+<!-- ABOUT PREVIEW -->
+
+<section class="py-32">
+
+<div class="max-w-7xl mx-auto px-8">
+
+<div class="grid lg:grid-cols-2 gap-20 items-center">
+
+<div class="fade">
+
+<img
+src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1400&q=80"
+class="rounded-[40px] shadow-2xl w-full">
+
+</div>
+
+<div class="fade">
+
+<p class="uppercase tracking-[6px] text-[#dca7b7] mb-4">
+
+About Veloura
+
+</p>
+
+<h2 class="text-6xl font-bold mb-8">
+
+Luxury Beauty
+Without Compromise
+
+</h2>
+
+<p class="text-lg leading-relaxed mb-8">
+
+Veloura was founded with one vision:
+to create an elevated beauty destination
+where artistry, wellness and luxury
+exist together.
+
+Every treatment is customized
+to enhance confidence, elegance
+and timeless beauty.
+
+</p>
+
+<a href="#"
+
+class="gold-btn px-8 py-4 rounded-full inline-block font-semibold">
+
+Discover Our Story
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section
+id="services"
+class="py-32 bg-[#fff4f0]">
+
+<div class="max-w-7xl mx-auto px-8">
+
+<div class="text-center mb-20 fade">
+
+<p class="uppercase tracking-[6px] text-[#dca7b7] mb-4">
+
+Signature Services
+
+</p>
+
+<h2 class="text-6xl font-bold">
+
+Luxury Treatments
+
+</h2>
+
+</div>
+
+<div class="grid md:grid-cols-3 gap-10">
+
+<div class="service-card bg-white rounded-[40px]">
+
+<img
+src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1200&q=80"
+class="h-80 w-full object-cover rounded-t-[40px]">
+
+<div class="p-8">
+
+<h3 class="text-4xl mb-4">
+
+Hair Styling
+
+</h3>
+
+<p>
+
+Precision cuts, luxury styling
+and runway-inspired finishes.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="service-card bg-white rounded-[40px]">
+
+<img
+src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=1200&q=80"
+class="h-80 w-full object-cover rounded-t-[40px]">
+
+<div class="p-8">
+
+<h3 class="text-4xl mb-4">
+
+Bridal Makeup
+
+</h3>
+
+<p>
+
+Premium bridal beauty
+for unforgettable moments.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="service-card bg-white rounded-[40px]">
+
+<img
+src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=80"
+class="h-80 w-full object-cover rounded-t-[40px]">
+
+<div class="p-8">
+
+<h3 class="text-4xl mb-4">
+
+Luxury Spa
+
+</h3>
+
+<p>
+
+Wellness experiences designed
+for complete rejuvenation.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="service-card bg-white rounded-[40px]">
+
+<img
+src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=1200&q=80"
+class="h-80 w-full object-cover rounded-t-[40px]">
+
+<div class="p-8">
+
+<h3 class="text-4xl mb-4">
+
+Skin Therapy
+
+</h3>
+
+<p>
+
+Advanced treatments for
+healthy radiant skin.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="service-card bg-white rounded-[40px]">
+
+<img
+src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=1200&q=80"
+class="h-80 w-full object-cover rounded-t-[40px]">
+
+<div class="p-8">
+
+<h3 class="text-4xl mb-4">
+
+Hair Coloring
+
+</h3>
+
+<p>
+
+Luxury color transformations
+with premium products.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="service-card bg-white rounded-[40px]">
+
+<img
+src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?auto=format&fit=crop&w=1200&q=80"
+class="h-80 w-full object-cover rounded-t-[40px]">
+
+<div class="p-8">
+
+<h3 class="text-4xl mb-4">
+
+Nail Art
+
+</h3>
+
+<p>
+
+Designer nail experiences
+with luxury finishes.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- STATS -->
+
+<section class="py-32">
+
+<div class="max-w-7xl mx-auto px-8">
+
+<div class="grid md:grid-cols-4 gap-10 text-center">
+
+<div class="fade">
+
+<div class="counter" data-target="25000">
+0
+</div>
+
+<p class="text-lg">
+Clients Served
+</p>
+
+</div>
+
+<div class="fade">
+
+<div class="counter" data-target="40">
+0
+</div>
+
+<p class="text-lg">
+Beauty Experts
+</p>
+
+</div>
+
+<div class="fade">
+
+<div class="counter" data-target="18">
+0
+</div>
+
+<p class="text-lg">
+Luxury Awards
+</p>
+
+</div>
+
+<div class="fade">
+
+<div class="counter" data-target="12">
+0
+</div>
+
+<p class="text-lg">
+Years Experience
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- EXPERIENCE -->
+
+<section class="py-32 bg-[#fff4f0]">
+
+<div class="max-w-7xl mx-auto px-8">
+
+<div class="grid lg:grid-cols-2 gap-20 items-center">
+
+<div class="fade">
+
+<h2 class="text-6xl font-bold mb-8">
+
+The Ultimate
+Luxury Experience
+
+</h2>
+
+<p class="text-lg leading-relaxed mb-8">
+
+From private consultation suites
+to personalized treatments,
+every detail is designed to create
+a world-class beauty experience.
+
+</p>
+
+<ul class="space-y-4 text-lg">
+
+<li>✓ Celebrity-Level Service</li>
+
+<li>✓ Premium Imported Products</li>
+
+<li>✓ Personalized Consultations</li>
+
+<li>✓ Elegant Luxury Interiors</li>
+
+<li>✓ Dedicated Beauty Specialists</li>
+
+</ul>
+
+</div>
+
+<div class="fade">
+
+<img
+src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1400&q=80"
+class="rounded-[40px] shadow-2xl w-full">
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+```
+```html
+
+<!-- BEFORE & AFTER -->
+
+<section class="py-32">
+
+<div class="max-w-7xl mx-auto px-8">
+
+<div class="text-center mb-20 fade">
+
+<p class="uppercase tracking-[6px] text-[#dca7b7] mb-4">
+
+Transformations
+
+</p>
+
+<h2 class="text-6xl font-bold">
+
+Before & After
+
+</h2>
+
+<p class="max-w-3xl mx-auto text-lg mt-6">
+
+Beautiful transformations created by our
+expert stylists and beauty specialists.
+
+</p>
+
+</div>
+
+<div class="grid lg:grid-cols-2 gap-10">
+
+<div class="bg-white rounded-[40px] overflow-hidden shadow-xl">
+
+<img
+src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1400&q=80"
+class="h-[500px] w-full object-cover">
+
+<div class="p-8">
+
+<h3 class="text-4xl mb-4">
+
+Hair Transformation
+
+</h3>
+
+<p>
+
+Luxury coloring, styling and restoration.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="bg-white rounded-[40px] overflow-hidden shadow-xl">
+
+<img
+src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1400&q=80"
+class="h-[500px] w-full object-cover">
+
+<div class="p-8">
+
+<h3 class="text-4xl mb-4">
+
+Bridal Glow
+
+</h3>
+
+<p>
+
+Professional bridal makeup and styling.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section
+id="gallery"
+class="py-32 bg-[#fff4f0]">
+
+<div class="max-w-7xl mx-auto px-8">
+
+<div class="text-center mb-20 fade">
+
+<p class="uppercase tracking-[6px] text-[#dca7b7] mb-4">
+
+Gallery
+
+</p>
+
+<h2 class="text-6xl font-bold">
+
+Luxury Moments
+
+</h2>
+
+</div>
+
+<div class="grid md:grid-cols-4 gap-5">
+
+<div class="overflow-hidden rounded-[30px]">
+
+<img
+src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1200&q=80"
+class="gallery-img h-96 w-full object-cover">
+
+</div>
+
+<div class="overflow-hidden rounded-[30px]">
+
+<img
+src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=80"
+class="gallery-img h-96 w-full object-cover">
+
+</div>
+
+<div class="overflow-hidden rounded-[30px]">
+
+<img
+src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80"
+class="gallery-img h-96 w-full object-cover">
+
+</div>
+
+<div class="overflow-hidden rounded-[30px]">
+
+<img
+src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1200&q=80"
+class="gallery-img h-96 w-full object-cover">
+
+</div>
+
+<div class="overflow-hidden rounded-[30px]">
+
+<img
+src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=1200&q=80"
+class="gallery-img h-96 w-full object-cover">
+
+</div>
+
+<div class="overflow-hidden rounded-[30px]">
+
+<img
+src="https://images.unsplash.com/photo-1487412912498-0447578fcca8?auto=format&fit=crop&w=1200&q=80"
+class="gallery-img h-96 w-full object-cover">
+
+</div>
+
+<div class="overflow-hidden rounded-[30px]">
+
+<img
+src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1200&q=80"
+class="gallery-img h-96 w-full object-cover">
+
+</div>
+
+<div class="overflow-hidden rounded-[30px]">
+
+<img
+src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80"
+class="gallery-img h-96 w-full object-cover">
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- TESTIMONIALS -->
+
+<section class="py-32">
+
+<div class="max-w-5xl mx-auto px-8 text-center">
+
+<p class="uppercase tracking-[6px] text-[#dca7b7] mb-4">
+
+Testimonials
+
+</p>
+
+<h2 class="text-6xl font-bold mb-16">
+
+Loved By Thousands
+
+</h2>
+
+<div
+id="testimonialBox"
+class="bg-white rounded-[40px] p-16 shadow-2xl">
+
+<h3
+id="clientName"
+class="text-4xl mb-6">
+
+Sophia Williams
+
+</h3>
+
+<p
+id="clientText"
+class="text-xl leading-relaxed">
+
+The best salon experience I have ever had.
+Every detail felt premium and personalized.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- INSTAGRAM FEED -->
+
+<section class="py-32 bg-[#fff4f0]">
+
+<div class="max-w-7xl mx-auto px-8">
+
+<div class="text-center mb-20">
+
+<p class="uppercase tracking-[6px] text-[#dca7b7] mb-4">
+
+Follow Us
+
+</p>
+
+<h2 class="text-6xl font-bold">
+
+Instagram Inspiration
+
+</h2>
+
+</div>
+
+<div class="grid md:grid-cols-5 gap-5">
+
+<img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80" class="rounded-[25px] h-72 object-cover w-full">
+
+<img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=900&q=80" class="rounded-[25px] h-72 object-cover w-full">
+
+<img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=80" class="rounded-[25px] h-72 object-cover w-full">
+
+<img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=80" class="rounded-[25px] h-72 object-cover w-full">
+
+<img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=80" class="rounded-[25px] h-72 object-cover w-full">
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PREMIUM CTA -->
+
+<section class="py-32">
+
+<div class="max-w-6xl mx-auto px-8">
+
+<div
+class="rounded-[50px] p-20 text-center"
+style="background:linear-gradient(135deg,#dca7b7,#f7dce4);">
+
+<h2 class="text-7xl font-bold mb-8">
+
+Ready For Your
+Luxury Transformation?
+
+</h2>
+
+<p class="text-xl max-w-3xl mx-auto mb-10">
+
+Book your personalized beauty experience
+with Veloura's award-winning specialists.
+
+</p>
+
+<a
+href="#contact"
+class="gold-btn px-10 py-5 rounded-full inline-block font-semibold">
+
+Book Appointment
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+```
+```html
+
+<!-- MEMBERSHIP PLANS -->
+
+<section class="py-32 bg-[#fff4f0]">
+
+<div class="max-w-7xl mx-auto px-8">
+
+<div class="text-center mb-20 fade">
+
+<p class="uppercase tracking-[6px] text-[#dca7b7] mb-4">
+Membership Plans
+</p>
+
+<h2 class="text-6xl font-bold">
+Choose Your Luxury
+</h2>
+
+</div>
+
+<div class="grid lg:grid-cols-3 gap-10">
+
+<div class="bg-white rounded-[40px] p-10 shadow-xl">
+
+<h3 class="text-4xl mb-4">Rose</h3>
+
+<p class="text-5xl font-bold mb-6">
+₹4,999
+<span class="text-lg">/month</span>
+</p>
+
+<ul class="space-y-4 mb-8">
+<li>✓ Priority Booking</li>
+<li>✓ 10% Service Discount</li>
+<li>✓ Birthday Gift</li>
+<li>✓ Complimentary Consultation</li>
+</ul>
+
+<button class="gold-btn px-8 py-4 rounded-full w-full">
+Choose Plan
+</button>
+
+</div>
+
+<div class="bg-white rounded-[40px] p-10 shadow-2xl border-2 border-[#dca7b7]">
+
+<div class="mb-4 inline-block px-4 py-2 rounded-full bg-[#dca7b7] text-white">
+Most Popular
+</div>
+
+<h3 class="text-4xl mb-4">Gold</h3>
+
+<p class="text-5xl font-bold mb-6">
+₹9,999
+<span class="text-lg">/month</span>
+</p>
+
+<ul class="space-y-4 mb-8">
+<li>✓ VIP Appointments</li>
+<li>✓ 20% Service Discount</li>
+<li>✓ Premium Products</li>
+<li>✓ Spa Session Included</li>
+</ul>
+
+<button class="gold-btn px-8 py-4 rounded-full w-full">
+Choose Plan
+</button>
+
+</div>
+
+<div class="bg-white rounded-[40px] p-10 shadow-xl">
+
+<h3 class="text-4xl mb-4">Platinum</h3>
+
+<p class="text-5xl font-bold mb-6">
+₹19,999
+<span class="text-lg">/month</span>
+</p>
+
+<ul class="space-y-4 mb-8">
+<li>✓ Unlimited VIP Booking</li>
+<li>✓ 30% Discount</li>
+<li>✓ Personal Beauty Advisor</li>
+<li>✓ Monthly Luxury Package</li>
+</ul>
+
+<button class="gold-btn px-8 py-4 rounded-full w-full">
+Choose Plan
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- TEAM -->
+
+<section class="py-32">
+
+<div class="max-w-7xl mx-auto px-8">
+
+<div class="text-center mb-20">
+
+<p class="uppercase tracking-[6px] text-[#dca7b7] mb-4">
+Our Experts
+</p>
+
+<h2 class="text-6xl font-bold">
+Meet The Team
+</h2>
+
+</div>
+
+<div class="grid md:grid-cols-4 gap-8">
+
+<div class="bg-white rounded-[40px] overflow-hidden shadow-xl">
+
+<img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1000&q=80"
+class="h-80 w-full object-cover">
+
+<div class="p-6">
+<h3 class="text-3xl">Sophia</h3>
+<p>Creative Director</p>
+</div>
+
+</div>
+
+<div class="bg-white rounded-[40px] overflow-hidden shadow-xl">
+
+<img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=1000&q=80"
+class="h-80 w-full object-cover">
+
+<div class="p-6">
+<h3 class="text-3xl">Olivia</h3>
+<p>Bridal Specialist</p>
+</div>
+
+</div>
+
+<div class="bg-white rounded-[40px] overflow-hidden shadow-xl">
+
+<img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1000&q=80"
+class="h-80 w-full object-cover">
+
+<div class="p-6">
+<h3 class="text-3xl">Emma</h3>
+<p>Skin Therapist</p>
+</div>
+
+</div>
+
+<div class="bg-white rounded-[40px] overflow-hidden shadow-xl">
+
+<img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1000&q=80"
+class="h-80 w-full object-cover">
+
+<div class="p-6">
+<h3 class="text-3xl">Charlotte</h3>
+<p>Luxury Stylist</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FAQ -->
+
+<section class="py-32 bg-[#fff4f0]">
+
+<div class="max-w-4xl mx-auto px-8">
+
+<div class="text-center mb-20">
+
+<h2 class="text-6xl font-bold">
+Frequently Asked Questions
+</h2>
+
+</div>
+
+<div class="space-y-6">
+
+<details class="bg-white rounded-[25px] p-6 shadow-lg">
+<summary class="text-2xl cursor-pointer">
+Do I need an appointment?
+</summary>
+<p class="mt-4">
+Appointments are recommended for the best experience.
+</p>
+</details>
+
+<details class="bg-white rounded-[25px] p-6 shadow-lg">
+<summary class="text-2xl cursor-pointer">
+Do you offer bridal packages?
+</summary>
+<p class="mt-4">
+Yes, customized luxury bridal packages are available.
+</p>
+</details>
+
+<details class="bg-white rounded-[25px] p-6 shadow-lg">
+<summary class="text-2xl cursor-pointer">
+Can I become a member?
+</summary>
+<p class="mt-4">
+Yes, we offer Rose, Gold and Platinum memberships.
+</p>
+</details>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="py-32">
+
+<div class="max-w-5xl mx-auto px-8">
+
+<div class="text-center mb-20">
+
+<h2 class="text-6xl font-bold">
+Book Your Appointment
+</h2>
+
+</div>
+
+<form id="contactForm" class="bg-white rounded-[40px] p-10 shadow-2xl">
+
+<div class="grid md:grid-cols-2 gap-6 mb-6">
+
+<input
+id="name"
+type="text"
+placeholder="Full Name"
+class="p-5 rounded-xl border">
+
+<input
+id="phone"
+type="text"
+placeholder="Phone Number"
+class="p-5 rounded-xl border">
+
+</div>
+
+<div class="grid md:grid-cols-2 gap-6 mb-6">
+
+<input
+id="email"
+type="email"
+placeholder="Email"
+class="p-5 rounded-xl border">
+
+<select
+id="service"
+class="p-5 rounded-xl border">
+
+<option>Hair Styling</option>
+<option>Hair Coloring</option>
+<option>Bridal Makeup</option>
+<option>Skin Treatment</option>
+<option>Spa Therapy</option>
+<option>Nail Art</option>
+
+</select>
+
+</div>
+
+<textarea
+id="message"
+rows="6"
+placeholder="Message"
+class="w-full p-5 rounded-xl border mb-6"></textarea>
+
+<button
+type="submit"
+class="gold-btn px-10 py-5 rounded-full font-semibold">
+
+Send Via WhatsApp
+
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+```
+```html
+
+<!-- FOOTER -->
+
+<footer class="bg-[#2a2326] text-white py-20">
+
+<div class="max-w-7xl mx-auto px-8">
+
+<div class="grid md:grid-cols-4 gap-12">
+
+<div>
+
+<h3 class="text-4xl font-bold mb-4">
+VELOURA
+</h3>
+
+<p>
+Luxury beauty, bridal artistry and premium wellness experiences.
+</p>
+
+</div>
+
+<div>
+
+<h4 class="text-2xl mb-4">
+Pages
+</h4>
+
+<div class="space-y-2">
+
+<a href="#">Home</a><br>
+<a href="#">About</a><br>
+<a href="#">Services</a><br>
+<a href="#">Gallery</a><br>
+<a href="#contact">Contact</a>
+
+</div>
+
+</div>
+
+<div>
+
+<h4 class="text-2xl mb-4">
+Services
+</h4>
+
+<p>Hair Styling</p>
+<p>Hair Coloring</p>
+<p>Bridal Makeup</p>
+<p>Spa Therapy</p>
+
+</div>
+
+<div>
+
+<h4 class="text-2xl mb-4">
+Contact
+</h4>
+
+<p>+91 8287802048</p>
+<p>Luxury Beauty Studio</p>
+<p>Open 10 AM - 9 PM</p>
+
+</div>
+
+</div>
+
+<hr class="my-10 border-white/20">
+
+<p class="text-center">
+© 2026 Veloura Luxury Salon. All Rights Reserved.
+</p>
+
+</div>
+
+</footer>
+
+<!-- BACK TO TOP -->
+
+<button
+id="topBtn"
+class="fixed bottom-24 right-8 bg-black text-white w-14 h-14 rounded-full shadow-xl hidden z-50">
+
+↑
+
+</button>
+
+<!-- WHATSAPP BUTTON -->
+
+<a
+href="https://wa.me/918287802048"
+target="_blank"
+class="fixed bottom-6 right-8 bg-green-500 text-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shadow-2xl z-50">
+
+💬
+
+</a>
+
+<script>
+
+/* LOADING SCREEN */
+
+window.addEventListener("load",()=>{
+
+const loader=document.getElementById("loadingScreen");
+
+if(loader){
+
+loader.style.opacity="0";
+
+setTimeout(()=>{
+
+loader.style.display="none";
+
+},800);
+
+}
+
+});
+
+/* SCROLL PROGRESS */
+
+window.addEventListener("scroll",()=>{
+
+const scrollTop=
+document.documentElement.scrollTop;
+
+const scrollHeight=
+document.documentElement.scrollHeight-
+document.documentElement.clientHeight;
+
+const percent=
+(scrollTop/scrollHeight)*100;
+
+document.getElementById("progress").style.width=
+percent+"%";
+
+});
+
+/* FADE ANIMATION */
+
+const observer=
+new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add("show");
+
+}
+
+});
+
+});
+
+document.querySelectorAll(".fade").forEach(el=>{
+
+observer.observe(el);
+
+});
+
+/* COUNTERS */
+
+const counters=
+document.querySelectorAll(".counter");
+
+counters.forEach(counter=>{
+
+const target=
++counter.getAttribute("data-target");
+
+let count=0;
+
+const speed=target/120;
+
+const update=()=>{
+
+count+=speed;
+
+if(count<target){
+
+counter.innerText=
+Math.floor(count);
+
+requestAnimationFrame(update);
+
+}else{
+
+counter.innerText=
+target.toLocaleString();
+
+}
+
+};
+
+update();
+
+});
+
+/* TESTIMONIALS */
+
+const testimonials=[
+
+{
+name:"Sophia Williams",
+text:"The best salon experience I have ever had. Every detail felt premium and personalized."
+},
+
+{
+name:"Emma Johnson",
+text:"Absolutely stunning service. The team exceeded all expectations."
+},
+
+{
+name:"Olivia Brown",
+text:"Luxury, elegance and professionalism from start to finish."
+}
+
+];
+
+let currentTestimonial=0;
+
+setInterval(()=>{
+
+currentTestimonial=
+(currentTestimonial+1)%testimonials.length;
+
+const name=
+document.getElementById("clientName");
+
+const text=
+document.getElementById("clientText");
+
+if(name && text){
+
+name.innerText=
+testimonials[currentTestimonial].name;
+
+text.innerText=
+testimonials[currentTestimonial].text;
+
+}
+
+},4000);
+
+/* TOP BUTTON */
+
+const topBtn=
+document.getElementById("topBtn");
+
+window.addEventListener("scroll",()=>{
+
+if(window.scrollY>600){
+
+topBtn.classList.remove("hidden");
+
+}else{
+
+topBtn.classList.add("hidden");
+
+}
+
+});
+
+topBtn.addEventListener("click",()=>{
+
+window.scrollTo({
+
+top:0,
+
+behavior:"smooth"
+
+});
+
+});
+
+/* CONTACT FORM */
+
+const form=
+document.getElementById("contactForm");
+
+if(form){
+
+form.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const name=
+document.getElementById("name").value;
+
+const phone=
+document.getElementById("phone").value;
+
+const email=
+document.getElementById("email").value;
+
+const service=
+document.getElementById("service").value;
+
+const message=
+document.getElementById("message").value;
+
+const text=
+
+`Hello Luxury Salon,
+
+Name: ${name}
+Phone: ${phone}
+Email: ${email}
+Service: ${service}
+
+Message:
+${message}`;
+
+window.location.href=
+"https://wa.me/918287802048?text="+
+encodeURIComponent(text);
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
+
+```
+```html
+
+<!-- ANNOUNCEMENT BAR -->
+
+<section class="bg-[#2a2326] text-white py-3 overflow-hidden">
+
+<div class="whitespace-nowrap animate-pulse text-center tracking-[4px]">
+
+★ Luxury Bridal Packages Available ★
+Free Consultation This Month ★
+Award Winning Salon Experience ★
+
+</div>
+
+</section>
+
+<!-- FEATURED IN -->
+
+<section class="py-24">
+
+<div class="max-w-7xl mx-auto px-8">
+
+<div class="text-center mb-16">
+
+<p class="uppercase tracking-[6px] text-[#dca7b7] mb-4">
+Featured In
+</p>
+
+<h2 class="text-6xl font-bold">
+Trusted By Leading Beauty Brands
+</h2>
+
+</div>
+
+<div class="grid md:grid-cols-4 gap-10 text-center">
+
+<div class="bg-white p-10 rounded-[30px] shadow-lg">
+VOGUE
+</div>
+
+<div class="bg-white p-10 rounded-[30px] shadow-lg">
+ELLE
+</div>
+
+<div class="bg-white p-10 rounded-[30px] shadow-lg">
+GLAMOUR
+</div>
+
+<div class="bg-white p-10 rounded-[30px] shadow-lg">
+BRIDES
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- AWARDS -->
+
+<section class="py-24 bg-[#fff4f0]">
+
+<div class="max-w-7xl mx-auto px-8">
+
+<div class="text-center mb-16">
+
+<p class="uppercase tracking-[6px] text-[#dca7b7] mb-4">
+Achievements
+</p>
+
+<h2 class="text-6xl font-bold">
+Award Winning Beauty Excellence
+</h2>
+
+</div>
+
+<div class="grid md:grid-cols-3 gap-10">
+
+<div class="bg-white p-10 rounded-[40px] shadow-xl">
+
+<h3 class="text-3xl mb-4">
+🏆 Best Luxury Salon
+</h3>
+
+<p>
+Recognized for exceptional client experiences.
+</p>
+
+</div>
+
+<div class="bg-white p-10 rounded-[40px] shadow-xl">
+
+<h3 class="text-3xl mb-4">
+🏆 Bridal Excellence
+</h3>
+
+<p>
+Industry-leading bridal beauty services.
+</p>
+
+</div>
+
+<div class="bg-white p-10 rounded-[40px] shadow-xl">
+
+<h3 class="text-3xl mb-4">
+🏆 Premium Spa Award
+</h3>
+
+<p>
+Luxury wellness and rejuvenation expertise.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- LUXURY SHOWCASE -->
+
+<section class="py-32">
+
+<div class="max-w-7xl mx-auto px-8">
+
+<div class="text-center mb-16">
+
+<h2 class="text-6xl font-bold">
+Experience Veloura
+</h2>
+
+<p class="text-xl mt-6 max-w-3xl mx-auto">
+Where luxury beauty, wellness and elegance come together.
+</p>
+
+</div>
+
+<div class="rounded-[40px] overflow-hidden shadow-2xl">
+
+<img
+src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1800&q=80"
+alt="Luxury Salon Interior"
+class="w-full h-[700px] object-cover">
+
+</div>
+
+</div>
+
+</section>
+
+<!-- BOOKING PROCESS -->
+
+<section class="py-32 bg-[#fff4f0]">
+
+<div class="max-w-7xl mx-auto px-8">
+
+<div class="text-center mb-20">
+
+<h2 class="text-6xl font-bold">
+Your Beauty Journey
+</h2>
+
+</div>
+
+<div class="grid md:grid-cols-4 gap-10">
+
+<div class="text-center">
+<div class="counter">1</div>
+<h3 class="text-3xl mb-3">Consult</h3>
+<p>Personalized beauty consultation.</p>
+</div>
+
+<div class="text-center">
+<div class="counter">2</div>
+<h3 class="text-3xl mb-3">Plan</h3>
+<p>Tailored luxury treatment plan.</p>
+</div>
+
+<div class="text-center">
+<div class="counter">3</div>
+<h3 class="text-3xl mb-3">Transform</h3>
+<p>Expert styling and treatments.</p>
+</div>
+
+<div class="text-center">
+<div class="counter">4</div>
+<h3 class="text-3xl mb-3">Glow</h3>
+<p>Enjoy your elevated confidence.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- TRUST STRIP -->
+
+<section class="py-16">
+
+<div class="max-w-7xl mx-auto px-8">
+
+<div class="grid md:grid-cols-4 gap-8 text-center">
+
+<div>
+<h3 class="text-2xl">✓ Premium Products</h3>
+</div>
+
+<div>
+<h3 class="text-2xl">✓ Certified Experts</h3>
+</div>
+
+<div>
+<h3 class="text-2xl">✓ Luxury Interiors</h3>
+</div>
+
+<div>
+<h3 class="text-2xl">✓ 25,000+ Happy Clients</h3>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+```
+```html id="pt7lux"
+
+<!-- INTERACTIVE SERVICE EXPERIENCE -->
+
+<section class="py-32 bg-[#fff4f0]">
+
+<div class="max-w-7xl mx-auto px-8">
+
+<div class="text-center mb-20">
+
+<p class="uppercase tracking-[6px] text-[#dca7b7] mb-4">
+Exclusive Experiences
+</p>
+
+<h2 class="text-6xl font-bold">
+Luxury Collections
+</h2>
+
+</div>
+
+<div class="grid lg:grid-cols-3 gap-10">
+
+<div class="bg-white rounded-[40px] p-10 shadow-xl hover:shadow-2xl transition">
+
+<div class="text-6xl mb-6">💇‍♀️</div>
+
+<h3 class="text-4xl mb-4">
+Hair Couture
+</h3>
+
+<p class="mb-6">
+Personalized luxury styling inspired by fashion runways.
+</p>
+
+<button class="gold-btn px-6 py-3 rounded-full">
+Learn More
+</button>
+
+</div>
+
+<div class="bg-white rounded-[40px] p-10 shadow-xl hover:shadow-2xl transition">
+
+<div class="text-6xl mb-6">💍</div>
+
+<h3 class="text-4xl mb-4">
+Bridal Signature
+</h3>
+
+<p class="mb-6">
+Complete bridal transformations crafted by specialists.
+</p>
+
+<button class="gold-btn px-6 py-3 rounded-full">
+Learn More
+</button>
+
+</div>
+
+<div class="bg-white rounded-[40px] p-10 shadow-xl hover:shadow-2xl transition">
+
+<div class="text-6xl mb-6">✨</div>
+
+<h3 class="text-4xl mb-4">
+Skin Luxury
+</h3>
+
+<p class="mb-6">
+Advanced skin treatments and rejuvenation experiences.
+</p>
+
+<button class="gold-btn px-6 py-3 rounded-full">
+Learn More
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- MASONRY STYLE GALLERY -->
+
+<section class="py-32">
+
+<div class="max-w-7xl mx-auto px-8">
+
+<div class="text-center mb-20">
+
+<h2 class="text-6xl font-bold">
+Luxury Inspirations
+</h2>
+
+</div>
+
+<div class="columns-1 md:columns-3 gap-6">
+
+<img
+src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80"
+class="rounded-[30px] mb-6">
+
+<img
+src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1200&q=80"
+class="rounded-[30px] mb-6">
+
+<img
+src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=80"
+class="rounded-[30px] mb-6">
+
+<img
+src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1200&q=80"
+class="rounded-[30px] mb-6">
+
+<img
+src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1200&q=80"
+class="rounded-[30px] mb-6">
+
+<img
+src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=80"
+class="rounded-[30px] mb-6">
+
+</div>
+
+</div>
+
+</section>
+
+<!-- VIP EXPERIENCE -->
+
+<section class="py-32 bg-[#2a2326] text-white">
+
+<div class="max-w-7xl mx-auto px-8">
+
+<div class="grid lg:grid-cols-2 gap-20 items-center">
+
+<div>
+
+<p class="uppercase tracking-[6px] text-[#dca7b7] mb-4">
+VIP Beauty Club
+</p>
+
+<h2 class="text-7xl font-bold mb-8">
+The Ultimate
+Luxury Membership
+</h2>
+
+<p class="text-xl leading-relaxed mb-8">
+
+Enjoy priority appointments,
+exclusive treatments,
+private beauty consultations,
+VIP events and members-only privileges.
+
+</p>
+
+<button class="gold-btn px-10 py-5 rounded-full">
+Join VIP Club
+</button>
+
+</div>
+
+<div>
+
+<img
+src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1400&q=80"
+class="rounded-[40px] shadow-2xl">
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- LUXURY NEWSLETTER -->
+
+<section class="py-32">
+
+<div class="max-w-5xl mx-auto px-8 text-center">
+
+<h2 class="text-6xl font-bold mb-8">
+Beauty Journal
+</h2>
+
+<p class="text-xl mb-10">
+Receive exclusive offers, beauty trends and luxury event invitations.
+</p>
+
+<div class="flex flex-col md:flex-row gap-4 justify-center">
+
+<input
+type="email"
+placeholder="Enter your email"
+class="px-8 py-5 rounded-full border w-full md:w-[450px]">
+
+<button
+class="gold-btn px-10 py-5 rounded-full">
+
+Subscribe
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- LUXURY PARALLAX SECTION -->
+
+<section
+style="
+background:url('https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1800&q=80');
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+"
+class="py-48">
+
+<div class="max-w-4xl mx-auto text-center text-white">
+
+<h2 class="text-7xl font-bold mb-8">
+
+Beauty Is
+An Experience
+
+</h2>
+
+<p class="text-2xl">
+
+Luxury is not a service.
+It is a feeling.
+
+</p>
+
+</div>
+
+</section>
+
+```
+```html
+<!-- LUXURY BRANDS -->
+
+<section class="py-24 bg-white">
+
+<div class="max-w-7xl mx-auto px-8">
+
+<div class="text-center mb-16">
+
+<p class="uppercase tracking-[6px] text-[#dca7b7] mb-4">
+Premium Partners
+</p>
+
+<h2 class="text-6xl font-bold">
+Trusted Luxury Brands
+</h2>
+
+</div>
+
+<div class="grid md:grid-cols-5 gap-8">
+
+<div class="bg-[#faf7f5] rounded-[30px] p-10 text-center shadow-lg">
+Kerastase
+</div>
+
+<div class="bg-[#faf7f5] rounded-[30px] p-10 text-center shadow-lg">
+L'Oréal Pro
+</div>
+
+<div class="bg-[#faf7f5] rounded-[30px] p-10 text-center shadow-lg">
+Olaplex
+</div>
+
+<div class="bg-[#faf7f5] rounded-[30px] p-10 text-center shadow-lg">
+MAC
+</div>
+
+<div class="bg-[#faf7f5] rounded-[30px] p-10 text-center shadow-lg">
+Estee Lauder
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- BEAUTY BLOG -->
+
+<section class="py-32 bg-[#fff4f0]">
+
+<div class="max-w-7xl mx-auto px-8">
+
+<div class="text-center mb-20">
+
+<p class="uppercase tracking-[6px] text-[#dca7b7] mb-4">
+Beauty Journal
+</p>
+
+<h2 class="text-6xl font-bold">
+Latest Beauty Trends
+</h2>
+
+</div>
+
+<div class="grid lg:grid-cols-3 gap-10">
+
+<div class="bg-white rounded-[40px] overflow-hidden shadow-xl">
+
+<img
+src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=80"
+class="h-72 w-full object-cover">
+
+<div class="p-8">
+
+<h3 class="text-3xl mb-4">
+Summer Glow Guide
+</h3>
+
+<p>
+Expert skincare secrets for radiant healthy skin.
+</p>
+
+</div>
+
+</div>
+
+<div class="bg-white rounded-[40px] overflow-hidden shadow-xl">
+
+<img
+src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80"
+class="h-72 w-full object-cover">
+
+<div class="p-8">
+
+<h3 class="text-3xl mb-4">
+Hair Trends 2026
+</h3>
+
+<p>
+Discover luxury styles inspired by global fashion.
+</p>
+
+</div>
+
+</div>
+
+<div class="bg-white rounded-[40px] overflow-hidden shadow-xl">
+
+<img
+src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=1200&q=80"
+class="h-72 w-full object-cover">
+
+<div class="p-8">
+
+<h3 class="text-3xl mb-4">
+Bridal Perfection
+</h3>
+
+<p>
+How to prepare for the perfect bridal beauty look.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FINAL LUXURY CTA -->
+
+<section class="py-32">
+
+<div class="max-w-6xl mx-auto px-8">
+
+<div class="rounded-[50px] bg-[#2a2326] text-white p-20 text-center">
+
+<h2 class="text-7xl font-bold mb-8">
+
+Your Luxury
+Transformation Awaits
+
+</h2>
+
+<p class="text-xl mb-10 max-w-3xl mx-auto">
+
+Book your appointment today and experience
+beauty, wellness and luxury like never before.
+
+</p>
+
+<a
+href="#contact"
+class="gold-btn px-10 py-5 rounded-full inline-block font-semibold">
+
+Reserve Your Visit
+
+</a>
+
+</div>
+
+</div>
+
+</section>
